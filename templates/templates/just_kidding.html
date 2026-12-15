@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JUST KIDDING! | THE LAST CHECK-IN</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="joking-page">
+
+    <main class="joking-container">
+
+        <div class="joking-top">
+            <span>THE LAST CHECK-IN</span>
+            <span>FILE #001</span>
+        </div>
+
+        <div class="joking-content">
+
+            <div class="joking-skeleton">
+                <img
+                    src="{{ url_for('static', filename='images/skeleton.png') }}"
+                    alt="The skeleton mascot">
+            </div>
+
+            <p class="joking-eyebrow">WAIT... DID YOU BELIEVE THAT?</p>
+
+            <h1 class="joking-title">
+                JUST
+                <span>KIDDING!</span>
+            </h1>
+
+            <p class="joking-message">
+                We don't actually know when your story ends.
+                <br>
+                Those numbers are just statistics.
+            </p>
+
+            <div class="joking-stamp">
+                <span>NOT A REAL PREDICTION</span>
+            </div>
+
+            <p class="joking-footer">
+                YOUR STORY IS STILL YOURS TO WRITE.
+            </p>
+
+            <button
+                class="primary-button joking-button"
+                onclick="window.location.href='/'">
+                PLAY AGAIN
+                <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="joking-bottom">
+            <span>END OF TRANSMISSION</span>
+            <span>JUST FOR FUN.</span>
+        </div>
+
+    </main>
+
+</body>
+</html>

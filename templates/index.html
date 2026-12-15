@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE LAST CHECK-IN | The Forgotten Hollow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <div class="ambient-noise"></div>
+        <div class="moonlight"></div>
+
+        <!-- TOP NAVIGATION -->
+        <header class="top-bar">
+
+            <a href="/" class="logo">
+                THE LAST
+                <span>CHECK-IN</span>
+            </a>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                <span>THE FORGOTTEN HOLLOW</span>
+            </div>
+
+            <div class="top-coordinate">
+                EST. SOMEWHERE IN THE DARK
+            </div>
+
+        </header>
+
+
+        <!-- 01. WELCOME SCREEN -->
+        <section class="hero-section" id="homeSection">
+
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-moon"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        YOU WERE EXPECTED.
+                    </p>
+
+                    <h1>
+                        THE NIGHT
+                        <span>ISN'T OVER.</span>
+                    </h1>
+
+                    <p class="intro">
+                        Somewhere beyond the last streetlight,
+                        there's a little town that keeps track
+                        of everyone's time.
+                    </p>
+
+                    <p class="hero-invitation">
+                        And tonight, your name is on the list.
+                    </p>
+
+                    <button type="button" id="startButton" class="primary-button">
+                        <span>ENTER THE HOLLOW</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="hero-note">
+                        NO PROMISES. NO PROPHECIES. JUST NUMBERS.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="hero-location">
+                <span class="location-icon">✦</span>
+                <span>THE FORGOTTEN HOLLOW</span>
+            </div>
+
+            <div class="hero-bottom">
+                <span>01 / THE ARRIVAL</span>
+
+                <span class="scroll-hint">
+                    YOUR CHECK-IN AWAITS ↓
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- 02. CHECK-IN SCREEN -->
+        <section id="checkinSection" class="checkin-section hidden">
+
+            <div class="checkin-background"></div>
+            <div class="checkin-overlay"></div>
+
+            <div class="checkin-inner">
+
+                <div class="checkin-heading">
+
+                    <p class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        THE TOWN REGISTRY
+                    </p>
+
+                    <h2>
+                        EVERY VISITOR
+                        <span>LEAVES A RECORD.</span>
+                    </h2>
+
+                    <p class="checkin-description">
+                        The keeper needs only two details.
+                        Don't keep the town waiting.
+                    </p>
+
+                </div>
+
+                <div class="checkin-card">
+
+                    <div class="card-topline">
+                        <span>VISITOR REGISTRATION</span>
+                        <span>FILE NO. 001</span>
+                    </div>
+
+                    <form id="checkinForm" class="checkin-form">
+
+                        <div class="input-group">
+
+                            <label for="age">
+                                01 — HOW MANY YEARS SO FAR?
+                            </label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                min="0"
+                                max="100"
+                                placeholder="Your current age..."
+                                required
+                            >
+
+                        </div>
+
+                        <div class="input-group">
+
+                            <label for="country">
+                                02 — WHERE DO YOU COME FROM?
+                            </label>
+
+                            <input
+                                type="text"
+                                id="country"
+                                placeholder="Your country..."
+                                required
+                            >
+
+                        </div>
+
+                        <button type="submit" class="primary-button checkin-submit">
+                            <span>SUBMIT MY RECORD</span>
+                            <span class="button-arrow">→</span>
+                        </button>
+
+                    </form>
+
+                    <p id="errorMessage" class="error-message"></p>
+
+                    <div class="card-bottomline">
+                        <span>THE RECORDS ARE CONFIDENTIAL</span>
+                        <span>✦</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-number">
+                02 / REGISTRATION
+            </div>
+
+        </section>
+
+
+        <!-- 03. RESULTS SCREEN -->
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-background"></div>
+            <div class="result-overlay"></div>
+
+            <div class="result-scene">
+
+                <div class="result-topline">
+                    <span>THE LAST CHECK-IN</span>
+                    <span>YOUR FILE IS READY</span>
+                </div>
+
+                <div class="result-main">
+
+                    <div class="result-copy">
+
+                        <p class="result-eyebrow">
+                            THE RECORDS HAVE BEEN CONSULTED
+                        </p>
+
+                        <h2>
+                            YOUR STORY
+                            <span>SO FAR.</span>
+                        </h2>
+
+
+                        <!-- FUNNY ESTIMATE -->
+                        <div class="result-age">
+
+                            <p class="result-number-label">
+                                THE HOLLOW HAS DECIDED
+                            </p>
+
+                            <p id="hollowAge"></p>
+
+                            <p id="hollowMessage" class="result-disclaimer">
+                                The town keeper has made a decision.
+                            </p>
+
+                        </div>
+
+
+                        <!-- STATISTICAL ESTIMATE -->
+                        <div class="result-age">
+
+                            <p class="result-number-label">
+                                THE STATISTICAL RECORD
+                            </p>
+
+                            <p id="expectedAge"></p>
+
+                            <p class="result-number-label">
+                                EXPECTED AGE
+                            </p>
+
+                        </div>
+
+
+                        <div class="result-remaining">
+
+                            <span class="remaining-line"></span>
+
+                            <p id="remainingYears"></p>
+
+                        </div>
+
+
+                        <p class="result-disclaimer">
+                            The first number is fictional.
+                            The statistical estimate is based on population data,
+                            not an individual prediction.
+                        </p>
+
+
+                        <a href="/just-kidding" class="result-continue">
+
+                            <span>THERE'S SOMETHING ELSE...</span>
+
+                            <span class="continue-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="result-bottomline">
+                    <span>STATISTICAL ESTIMATION</span>
+                    <span>NOT YOUR DESTINY.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+
+            <span>THE LAST CHECK-IN © 2026</span>
+
+            <span>
+                MADE OF NUMBERS, NOT DESTINY.
+            </span>
+
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
